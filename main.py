@@ -147,9 +147,12 @@ if __name__ == "__main__":
         {"messages": [{"role": "user", "content": user_query}]}
     )
 
+    print(f"\n--- Вопрос пользователя ---\n{user_query}\n")
+    
     # Печатаем факты вызова инструментов, чтобы было видно,
     # что ответ не просто сгенерирован моделью, а функции действительно
     # выполнялись.
+        
     print("--- Вызовы инструментов ---")
     for message in result["messages"]:
         if getattr(message, "type", None) == "tool":
